@@ -8,9 +8,8 @@ import process from 'node:process';
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-  const text = readFileSync(path, 'utf8');
-  const lines = [...text].reverse().join('').split('\n').reverse();
+  const lines = Array.from(readFileSync(path, 'utf8')).reverse().join('').split('\n').reverse();
   const out = join('/output', name.slice(0, -2) + 'out');
-  if (lines[lines.length - 1]) lines.push('');
+  if (lines.at(-1)) lines.push('');
   writeFileSync(out, lines.join('\n'));
 }
